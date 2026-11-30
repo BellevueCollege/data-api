@@ -71,21 +71,44 @@ With [Docker](https://www.docker.com/) installed, run `./vendor/bin/sail up` to 
 Alternativly, you can use Podman instead of docker with some additional configuration; good info on this
 in [this medium article](https://medium.com/mamitech/the-shortest-path-to-replace-docker-with-podman-for-laravel-sail-b02d184a1b72)
 
-Once Sail informs you of the IP address it is using, add the following entries to your hosts file:
+Add these lines to your hosts file:
+
 ```
-# Laravel Sail
-0.0.0.0 data-api.test
-0.0.0.0 no.data-api.test
+127.0.0.1 data-api.test
+127.0.0.1 no.data-api.test
 ```
 
-To support SSL, you'll also need to generate a certificate and key.
+Create a local SSL certificate:
+
 ```bash
-openssl req -newkey rsa:2048 -nodes \
+openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
   -keyout docker/nginx/ssl/data-api.key \
-  -x509 -days 365 \
   -out docker/nginx/ssl/data-api.crt \
-  -subj "/CN=*.data-api.test"
+  -subj "/CN=data-api.test" \
+  -addext "subjectAltName=DNS:data-api.test,DNS:*.data-api.test,DNS:no.data-api.test"
 ```
+
+Accept the browser certificate warning. Open `https://data-api.test`. Admin login is `https://no.data-api.test`.
+
+### Optional: run Sail and [Local](https://localwp.com/) together
+
+Skip this if Sail already works. If you also use Local for WordPress development, and Local reports a port conflict, add this to your local `.env`:
+
+```
+APP_PORT=8080
+FORWARD_HTTPS_PORT=8443
+APP_URL=https://data-api.test:8443
+AZURE_REDIRECT_URI=https://no.data-api.test:8443/admin/login/callback
+```
+
+If you use Azure admin login, add that redirect URI in the Entra app registration. Restart Sail:
+
+```
+./vendor/bin/sail down
+./vendor/bin/sail up -d
+```
+
+Open `https://data-api.test:8443` and `https://no.data-api.test:8443`. Accept the certificate warning.
 
 ### Testing
 
