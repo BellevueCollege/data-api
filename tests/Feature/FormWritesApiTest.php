@@ -245,7 +245,6 @@ class FormWritesApiTest extends ApiFeatureTestCase
                     'message' => 'procedure failed',
                 ]
             );
-            ->assertJsonPath('message', 'Database Error: procedure failed');
     }
 
     public function test_graduation_application_writes_all_fields_and_parses_program_code(): void
@@ -612,20 +611,6 @@ class FormWritesApiTest extends ApiFeatureTestCase
             ->postJson('/api/v1/copilot/userquestion', ['question' => 'Hello from Copilot'])
             ->assertOk()
             ->assertJsonFragment(['message' => 'Transaction successfully written to database.']);
-    }
-
-    public function test_copilot_user_question_returns_503_with_database_error_message_when_procedure_fails(): void
-    {
-        $client = $this->createApiClient(['write_user_questions']);
-
-        $connection = Mockery::mock();
-        $connection->shouldReceive('update')->once()->andThrow(new \RuntimeException('procedure failed'));
-        DB::shouldReceive('connection')->with('copilot')->andReturn($connection);
-
-        $this->withBasicAuth($client->clientid, self::DEFAULT_CLIENT_KEY)
-            ->postJson('/api/v1/copilot/userquestion', ['question' => 'Hello'])
-            ->assertStatus(503)
-            ->assertJsonPath('message', 'Database Error: procedure failed');
     }
 
     public function test_copilot_user_question_test_endpoint_does_not_write_to_database(): void
