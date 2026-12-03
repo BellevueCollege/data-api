@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Forms;
 use App\Models\Forms\GraduationApplication;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 
 
@@ -173,10 +174,11 @@ class GraduationApplicationController extends Controller
         /**
          * Pull SID based on email if none is provided
          */
-        if ($request->input('email') && !$request->input('sid'))
+        $isSidFromEmail = $request->input('email') && !$request->input('sid');
+        if ($isSidFromEmail)
         {
             $stu = Student::where('Email', '=', $request->input('email', null))->first();
-            $sid = $stu->SID;
+            $sid = $stu?->SID;
         }
         else
         {
@@ -184,9 +186,21 @@ class GraduationApplicationController extends Controller
         }
 
         /**
+         * Whether an email-based submission is saved depends on whether the email belongs to a student.
+         * Callers always get the success response so they cannot use this endpoint to look up students.
+         */
+        if ($isSidFromEmail && !$sid)
+        {
+            Log::notice('Graduation application not saved: no student found for email', [
+                'entry_id' => $request->input('entry_id'),
+            ]);
+            return null;
+        }
+
+        /**
          * Send to model
          */
-        return GraduationApplication::createRecord(
+        $response = GraduationApplication::createRecord(
             $sid,
             $request->input('email', null), // doesn't write
             $request->input('received', null),
@@ -198,5 +212,16 @@ class GraduationApplicationController extends Controller
             $request->input('entry_id', null),
             $request->input('is_update', false)
         );
+
+        if ($isSidFromEmail && $response)
+        {
+            Log::error('Graduation application not saved for email submission', [
+                'entry_id' => $request->input('entry_id'),
+                'response' => $response->getContent(),
+            ]);
+            return null;
+        }
+
+        return $response;
     }
 }

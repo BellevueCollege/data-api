@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Forms;
 use App\Models\Forms\TransferCreditEvaluation;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 
 class TransferCreditEvaluationController extends Controller
@@ -137,17 +138,29 @@ class TransferCreditEvaluationController extends Controller
         /**
          * Pull SID based on email if none is provided
          */
-        if ($request->input('email') && !$request->input('sid')) {
+        $isSidFromEmail = $request->input('email') && !$request->input('sid');
+        if ($isSidFromEmail) {
             $stu = Student::where('Email', '=', $request->input('email', null))->first();
-            $sid = $stu->SID;
+            $sid = $stu?->SID;
         } else {
             $sid = $request->input('sid');
         }
 
         /**
+         * Whether an email-based submission is saved depends on whether the email belongs to a student.
+         * Callers always get the success response so they cannot use this endpoint to look up students.
+         */
+        if ($isSidFromEmail && !$sid) {
+            Log::notice('Transfer credit evaluation not saved: no student found for email', [
+                'entry_id' => $request->input('entry_id'),
+            ]);
+            return null;
+        }
+
+        /**
          * Send to model
          */
-        return TransferCreditEvaluation::createRecord(
+        $response = TransferCreditEvaluation::createRecord(
             $sid,
             $request->input('received', null),
             $program_code ?? null,
@@ -155,5 +168,15 @@ class TransferCreditEvaluationController extends Controller
             $request->input('international_transcript', null),
             $request->input('entry_id', null),
         );
+
+        if ($isSidFromEmail && $response) {
+            Log::error('Transfer credit evaluation not saved for email submission', [
+                'entry_id' => $request->input('entry_id'),
+                'response' => $response->getContent(),
+            ]);
+            return null;
+        }
+
+        return $response;
     }
 }
