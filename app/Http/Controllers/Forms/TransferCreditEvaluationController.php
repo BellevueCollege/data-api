@@ -135,10 +135,16 @@ class TransferCreditEvaluationController extends Controller
         }
 
         /**
-         * Pull SID based on email if none is provided
+         * Pull SID based on email if none is provided. The lookup reveals
+         * whether an email belongs to a student, so it needs read_student_data.
          */
         if ($request->input('email') && !$request->input('sid')) {
+            $this->authorize('read_student_data');
+
             $stu = Student::where('Email', '=', $request->input('email', null))->first();
+            if (!$stu) {
+                return TransferCreditEvaluation::rejectedWriteResponse();
+            }
             $sid = $stu->SID;
         } else {
             $sid = $request->input('sid');

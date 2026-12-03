@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Database\QueryException;
 
 class UserQuestion
@@ -31,8 +32,11 @@ class UserQuestion
         }
         catch(\Exception $error)
         {
+            // Driver messages expose SQL and bound values, so they stay in the log.
+            Log::error('User question write failed', ['message' => $error->getMessage()]);
+
             return response()->json([
-                'message' => 'Database Error: ' . $error->getMessage()], 503);
+                'message' => 'Database Error: Unable to record submission.'], 503);
         }
         return response()->json([
             'message' => 'Transaction successfully written to database.'], 200);

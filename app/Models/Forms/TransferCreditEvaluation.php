@@ -42,8 +42,21 @@ class TransferCreditEvaluation
         try {
             $update = DB::connection('evalforms')->update($tsql, $input_data);
         } catch (\Exception $error) {
-            return response()->json([
-                'message' => 'Database Error: ' . $error->getMessage()], 503);
+            // Driver messages include the bound student id, so they stay in the log.
+            Log::error('Transfer credit evaluation write failed', ['message' => $error->getMessage()]);
+
+            return self::rejectedWriteResponse();
         }
+    }
+
+    /**
+     * Response for any transfer credit evaluation that could not be recorded.
+     * It is the same for every cause so callers cannot learn why it failed.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public static function rejectedWriteResponse()
+    {
+        return response()->json(['message' => 'Unable to record form submission.'], 503);
     }
 }
