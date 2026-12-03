@@ -2,12 +2,13 @@
 namespace App\Models;
 
 use Tymon\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 
 class Client extends Authenticatable implements JWTSubject {
-    use Notifiable;
+    use HasFactory, Notifiable;
 
     protected $connection = 'da';
 
@@ -38,7 +39,7 @@ class Client extends Authenticatable implements JWTSubject {
         return [];
     }
 
-    public static function generateClientID() 
+    public static function generateClientID()
     {
         return (string) Str::uuid();
     }

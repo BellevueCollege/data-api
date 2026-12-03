@@ -1,18 +1,17 @@
 <?php
+
 namespace Database\Seeders;
 
+use App\Models\Client;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
-        // $this->call('UsersTableSeeder');
-        factory(App\Models\Client::class, 5)->create();
+        Client::factory()->count(5)->create();
     }
 }
