@@ -106,6 +106,9 @@ Make sure to set the following environment variables:
 - `AZURE_CLIENT_SECRET` - The client secret of the Azure Entra ID application
 - `AZURE_TENANT_ID` - The tenant ID of the Azure Entra ID application
 - `AZURE_REDIRECT_URI` - The redirect URI of the Azure Entra ID application (e.g. `https://no.data-api.test/admin/login/callback`)
+- `ADMIN_GROUP` - The object ID of the Entra group whose members may sign in to the admin dashboard. When it is not set, every admin sign-in is refused.
+
+The Entra application must add the groups claim (as group IDs) to the ID token. Accounts whose ID token does not list `ADMIN_GROUP`, including accounts with too many groups for the claim, are refused. Limiting the claim to groups assigned to the application avoids that limit.
 
 ## The BadgeZone 💫
 

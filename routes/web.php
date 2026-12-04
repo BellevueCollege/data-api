@@ -1,7 +1,5 @@
 <?php
 use Laravel\Socialite\Socialite;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,22 +19,11 @@ Route::domain(config('dataapi.api_internal_domain'))->group( function( $router )
         //Route::get('admin/login', 'AdminController@loginShow')->name('login');
         //Route::post('admin/login', 'AdminController@loginPost');
         Route::get('admin/login', function () {
-            return Socialite::driver('azure')->redirect();
+            // The openid scope makes Entra return an ID token, which carries the groups claim.
+            return Socialite::driver('azure')->scopes(['openid'])->redirect();
         });
         
-        Route::get('admin/login/callback', function () {
-            $azureUser = Socialite::driver('azure')->user();
-
-            $user = User::updateOrCreate([
-                'azure_id' => $azureUser->id,
-            ], [
-                'name' => $azureUser->name,
-                'email' => $azureUser->email,
-            ]);
-
-            Auth::guard('admin')->login($user);
-            return redirect()->route('admin.index');
-        });
+        Route::get('admin/login/callback', 'AdminController@loginCallback');
 
         Route::middleware(['auth:admin'])->group(function () {
 
