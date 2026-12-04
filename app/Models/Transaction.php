@@ -70,8 +70,10 @@ class Transaction
         }
         catch(\Exception $error)
         {
+            // The exception text names the database server and the SQL, so it is logged, not returned.
+            report($error);
             return response()->json([
-                'message' => 'Database Error: ' . $error->getMessage()], 503);
+                'message' => 'Database Error: Transaction could not be written to database.'], 503);
         }
         return response()->json([
             'message' => 'Transaction successfully written to database.'], 200);
