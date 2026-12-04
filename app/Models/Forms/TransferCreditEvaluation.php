@@ -42,8 +42,10 @@ class TransferCreditEvaluation
         try {
             $update = DB::connection('evalforms')->update($tsql, $input_data);
         } catch (\Exception $error) {
+            // The exception text names the database server and the SQL, so it is logged, not returned.
+            report($error);
             return response()->json([
-                'message' => 'Database Error: ' . $error->getMessage()], 503);
+                'message' => 'Database Error: Transfer credit evaluation could not be written to database.'], 503);
         }
     }
 }
