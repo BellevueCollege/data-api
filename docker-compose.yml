@@ -12,7 +12,9 @@ services:
         ports:
             - '${APP_PORT:-80}:80'
             - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
-            - '443:443' # SSL port
+            # Defaults to host 443. Override with FORWARD_HTTPS_PORT in .env only if needed
+            # (for example, Local by Flywheel Site Domains already using 80/443).
+            - '${FORWARD_HTTPS_PORT:-443}:443'
         environment:
             WWWUSER: '${WWWUSER}'
             LARAVEL_SAIL: 1
