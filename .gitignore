@@ -12,6 +12,7 @@ npm-debug.log
 yarn-error.log
 .env
 /database/testing.sqlite
+.phpunit.result.cache
 .DS_Store
 /storage/api-docs
 /storage/logs/infection*

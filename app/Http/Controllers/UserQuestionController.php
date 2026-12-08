@@ -18,16 +18,6 @@ class UserQuestionController extends Controller
     }
 
     /**
-     * Hello World for get requests
-     */
-    public function getUserQuestions(Request $request)
-    {
-        return [
-            '🛑🙅 - Posts only, please! 👋'
-        ];
-    }
-
-    /**
      * Write user question to database
      */
     public function postUserQuestion(Request $request)

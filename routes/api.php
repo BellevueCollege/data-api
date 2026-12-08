@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Http\Request;
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -19,11 +17,6 @@ use Illuminate\Http\Request;
 Route::get('v1/health', 'HealthController@getHealth')
     ->withoutMiddleware(['throttle:180,1'])
     ->middleware('throttle:600,1');
-
-/*** Protected api endpoints ***/
-/*Route::middleware('auth:api')->get('/user', function (Request $request) {
-    return $request->user();
-});*/
 
 /**
  * Protected endpoints accessible only internally

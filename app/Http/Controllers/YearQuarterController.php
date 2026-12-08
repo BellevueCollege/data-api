@@ -13,23 +13,6 @@ use stdClass;
 class YearQuarterController extends ApiController {
 
     /**
-    * List all Terms (YearQuarters)
-    * Status: inactive
-    * No active route. No set serialization.
-    *
-    * @return YearQuarterCollection | stdClass
-    **/
-    public function index()
-    {
-        try {
-            $yqrs  = YearQuarter::all();
-            return new YearQuarterCollection($yqrs);
-        } catch (\Exception $e) {
-            return response()->json(new stdClass());
-        }
-    }
-
-    /**
     * Get Term (YearQuarter) by YearQuarterID or STRM
     *
     * use ?format=strm or ?format=yrq to specify which format to return
@@ -66,7 +49,7 @@ class YearQuarterController extends ApiController {
     * Get Current Term (YearQuarter)
     *
     * @response array{quarter: array{quarter: string, strm: string, title: string}}
-    
+
     * @return \Illuminate\Http\JsonResponse
     **/
     public function getCurrentYearQuarter() {

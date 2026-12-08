@@ -1,4 +1,4 @@
-<?php 
+<?php
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Response as IlluminateResponse;
@@ -19,21 +19,10 @@ class ApiController extends Controller {
     }
 
     /**
-    * Set the status code
-    **/
-    public function setStatusCode($statusCode)
-    {
-        $this->statusCode = $statusCode;
-
-        return $this;
-    }
-
-    /**
     * Return JSON response for data, with optional headers
     **/
     public function respond($data, $headers = [])
     {
         return response()->json($data, $this->getStatusCode(), $headers);
     }
-
 }
