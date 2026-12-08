@@ -108,16 +108,8 @@ class ApiPermissionFragmentationTest extends ApiFeatureTestCase
     public static function basicAuthCrossPermissionDenials(): array
     {
         return [
-            'pci test denied for write_user_questions only' => [
-                ['write_user_questions'],
-                '/api/v1/forms/pci/transaction/test',
-                [
-                    'id' => 12345,
-                    'form_id' => 1,
-                ],
-            ],
-            'copilot test denied for write_transactions only' => [
-                ['write_transactions'],
+            'copilot test denied for read_directory_data only' => [
+                ['read_directory_data'],
                 '/api/v1/copilot/userquestion/test',
                 [
                     'question' => 'Hello',

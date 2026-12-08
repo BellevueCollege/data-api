@@ -24,7 +24,6 @@ return [
     |
     | Warehouse objects come from SqliteWarehouseSchema. da tables are name-only
     | (Laravel migrations have no MSSQL type annotations).
-    | pciforms and evalforms are excluded until SQLite stand-ins exist.
     |
     */
 
@@ -34,8 +33,6 @@ return [
         'default',
         'da',
         'ods',
-        'pciforms',
-        'evalforms',
         'empdirectory',
         'copilot',
     ],

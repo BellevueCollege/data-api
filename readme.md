@@ -26,12 +26,6 @@ The Data API is a RESTful, primarily read-only web service for accessing Bellevu
 - `api/v1/classes/{YearQuarterID}/{Subject}` - Return course and class/section info offered given specified quarter and subject/department
 - `api/v1/classes/{YearQuarterID}/{Subject}/{CourseNumber}` - Return specific course and section/class info given a quarter, subject/department, and course number
 
-### Form Data ⌨️
-
-Form Data endpoints are write-only, and accept POSTS with specific parameters and store the data for future reporting. Due to external requirements, they require HTTP Basic authentication using a Client ID and Client Key generated within the Admin interface.
-
-- `api/v1/forms/pci/transactions` - Accepts POST of transaction data _(protected - HTTP Basic Auth)_
-
 ### Directory data 👩‍🎓👨‍🎓
 
 - `api/v1/auth/login` - The endpoint to authenticate and retrieve a valid token so protected data endpoints can be used. _(protected)_
@@ -44,11 +38,6 @@ Form Data endpoints are write-only, and accept POSTS with specific parameters an
 - `api/v1/internal/auth/login` - The endpoint to authenticate and retrieve a valid token so protected data endpoints can be used. _(protected)_
 - `api/v1/internal/employee/{username}` - Return basic employee information given a username _(protected)_
 - `api/v1/internal/student/{username}` - Return basic student information given a username _(protected)_
-
-### Transaction data (🔒)
-
-- `api/v1/forms/pci/transaction` - Record POSTed transaction data _(protected)_
-- `api/v1/forms/pci/transaction/test` - Don't Record *(protected)*
 
 ## Admin Interface 👩‍💻 (🔒Internal Only)
 
@@ -105,7 +94,7 @@ PHPUnit tests are grouped under `tests/Feature` (HTTP/API behavior) and `tests/U
 
 #### What the suite covers
 
-Feature tests cover public catalog endpoints (courses, subjects, quarters, class schedules), health checks, directory and login flows, internal employee and student APIs, form write endpoints, and permission boundaries between API clients. Unit tests cover model rules such as effective-dating and term filters, plus resource serialization for employees, students, courses, sections, and related payloads.
+Feature tests cover public catalog endpoints (courses, subjects, quarters, class schedules), health checks, directory and login flows, internal employee and student APIs, copilot write endpoints, and permission boundaries between API clients. Unit tests cover model rules such as effective-dating and term filters, plus resource serialization for employees, students, courses, sections, and related payloads.
 
 #### When to update tests
 

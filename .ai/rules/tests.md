@@ -16,7 +16,7 @@ paths:
 Tests must never write to production or development warehouse databases.
 
 - `phpunit.xml` must keep `force="true"` on `APP_ENV`, `DB_CONNECTION`, and every `*_DB_DRIVER` / `*_DB_DATABASE` entry so exported shell env vars cannot override SQLite test settings.
-- `Tests\TestCase` must keep the pre-`parent::setUp()` SQLite driver check and connection purge for all application connections (`default`, `da`, `ods`, `pciforms`, `evalforms`, `empdirectory`, `copilot`). Do not remove or bypass this guard.
+- `Tests\TestCase` must keep the pre-`parent::setUp()` SQLite driver check and connection purge for all application connections (`default`, `da`, `ods`, `empdirectory`, `copilot`). Do not remove or bypass this guard.
 - Warehouse view data in tests comes from `Tests\Support\SqliteWarehouseSchema` and `Tests\Support\WarehouseFixtures`, not from live SQL Server connections.
 
 ## Warehouse schema

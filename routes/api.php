@@ -55,41 +55,6 @@ Route::group([
 });
 
 /**
- * Form Data Endpoints
- *
- * Protected by Basic Auth
-**/
-Route::prefix('v1')->middleware([
-    'auth.basic:api-basic,clientid',
-    'guard.api-basic',
-    'throttle:60,1',
-    'can:write_transactions'
-])->group(function () {
-    Route::prefix('forms/pci')->group(function () {
-
-        // Error Message
-        Route::get('transactions','TransactionController@getTransactions');
-        Route::get('transaction','TransactionController@getTransactions');
-
-        // Record Transaction
-        Route::post('transaction','TransactionController@postTransaction');
-
-        // Test Recording Transaction (no database interaction)
-        Route::post('transaction/test','TransactionController@postTestTransaction');
-
-    });
-
-    Route::prefix('forms/evaluations')->group(function () {
-
-        // Route::get('transactions','TransactionController@getTransactions');
-
-        Route::post('graduation-application','Forms\GraduationApplicationController@post');
-        Route::post('transfer-credit-evaluation','Forms\TransferCreditEvaluationController@post');
-
-    });
-});
-
-/**
  * Copilot Endpoints
  *
  * Protected by Basic Auth
