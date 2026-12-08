@@ -184,3 +184,5 @@ Make sure to set the following environment variables:
 - `AZURE_CLIENT_SECRET` - The client secret of the Azure Entra ID application
 - `AZURE_TENANT_ID` - The tenant ID of the Azure Entra ID application
 - `AZURE_REDIRECT_URI` - The redirect URI of the Azure Entra ID application (e.g. `https://no.data-api.test/admin/login/callback`)
+
+Admin access is controlled in Entra, not in this application. In the Entra admin center, open the data-api enterprise application, go to **Properties**, and set **Assignment required?** to **Yes**. Under **Users and groups**, assign only the admin security group. If assignment is off in any tenant or environment, any Entra user who can sign in there can reach the admin interface.
