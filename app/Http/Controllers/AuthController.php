@@ -29,13 +29,13 @@ class AuthController extends Controller
 
     /**
      * Login on Internal API Server
-     * 
+     *
      * Pass in the clientid and clientkey as parameters, and a token will be returned.
-     * 
+     *
      * **Note**: This endpoint is only available on the internal API server.
-     * 
+     *
      * @param \Illuminate\Http\Request $request
-     * 
+     *
      * @return AuthTokenResource
      */
     public function internalLogin(Request $request)
@@ -51,13 +51,13 @@ class AuthController extends Controller
 
     /**
      * Login on Public API Server
-     * 
+     *
      * Pass in the clientid and clientkey as parameters, and a token will be returned.
-     * 
+     *
      * **Note**: This endpoint is only available on the public API server.
-     * 
+     *
      * @param \Illuminate\Http\Request $request
-     * 
+     *
      * @return AuthTokenResource
      */
     public function publicLogin(Request $request)
@@ -73,9 +73,9 @@ class AuthController extends Controller
 
     /**
      * Shared Login Method
-     * 
+     *
      * @param \Illuminate\Http\Request $request
-     * 
+     *
      * @return AuthTokenResource
      */
     public function performLogin(Request $request)
@@ -96,38 +96,6 @@ class AuthController extends Controller
         }
 
         return $this->respondWithToken($token);
-    }
-
-    /**
-     * Get the authenticated User.
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function me()
-    {
-        return response()->json(auth()->user());
-    }
-
-    /**
-     * Log the user out (Invalidate the token).
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function logout()
-    {
-        auth()->logout();
-
-        return response()->json(['message' => 'Successfully logged out']);
-    }
-
-    /**
-     * Refresh a token.
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function refresh()
-    {
-        return $this->respondWithToken(auth()->refresh());
     }
 
     /**

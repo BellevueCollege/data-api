@@ -35,10 +35,6 @@
         <env name="DA_DB_DATABASE" value="database/testing.sqlite" force="true"/>
         <env name="ODS_DB_DRIVER" value="sqlite" force="true"/>
         <env name="ODS_DB_DATABASE" value="database/testing.sqlite" force="true"/>
-        <env name="PCIFORMS_DB_DRIVER" value="sqlite" force="true"/>
-        <env name="PCIFORMS_DB_DATABASE" value="database/testing.sqlite" force="true"/>
-        <env name="EVALFORMS_DB_DRIVER" value="sqlite" force="true"/>
-        <env name="EVALFORMS_DB_DATABASE" value="database/testing.sqlite" force="true"/>
         <env name="EMPDIR_DB_DRIVER" value="sqlite" force="true"/>
         <env name="EMPDIR_DB_DATABASE" value="database/testing.sqlite" force="true"/>
         <env name="COPILOT_DB_DRIVER" value="sqlite" force="true"/>

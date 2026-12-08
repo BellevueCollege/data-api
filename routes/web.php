@@ -17,13 +17,10 @@ use Illuminate\Support\Facades\Auth;
 Route::domain(config('dataapi.api_internal_domain'))->group( function( $router ) {
     Route::name('admin.')->group(function () {
 
-        // redirect to azure login route
-        //Route::get('admin/login', 'AdminController@loginShow')->name('login');
-        //Route::post('admin/login', 'AdminController@loginPost');
         Route::get('admin/login', function () {
             return Socialite::driver('azure')->redirect();
         });
-        
+
         Route::get('admin/login/callback', function () {
             $azureUser = Socialite::driver('azure')->user();
 

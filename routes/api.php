@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Http\Request;
-
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -19,11 +17,6 @@ use Illuminate\Http\Request;
 Route::get('v1/health', 'HealthController@getHealth')
     ->withoutMiddleware(['throttle:180,1'])
     ->middleware('throttle:600,1');
-
-/*** Protected api endpoints ***/
-/*Route::middleware('auth:api')->get('/user', function (Request $request) {
-    return $request->user();
-});*/
 
 /**
  * Protected endpoints accessible only internally
@@ -52,41 +45,6 @@ Route::group([
         'as' => 'login', 'uses' => 'AuthController@internalLogin', 'name' => 'internal.auth.login'
     ]);
 
-});
-
-/**
- * Form Data Endpoints
- *
- * Protected by Basic Auth
-**/
-Route::prefix('v1')->middleware([
-    'auth.basic:api-basic,clientid',
-    'guard.api-basic',
-    'throttle:60,1',
-    'can:write_transactions'
-])->group(function () {
-    Route::prefix('forms/pci')->group(function () {
-
-        // Error Message
-        Route::get('transactions','TransactionController@getTransactions');
-        Route::get('transaction','TransactionController@getTransactions');
-
-        // Record Transaction
-        Route::post('transaction','TransactionController@postTransaction');
-
-        // Test Recording Transaction (no database interaction)
-        Route::post('transaction/test','TransactionController@postTestTransaction');
-
-    });
-
-    Route::prefix('forms/evaluations')->group(function () {
-
-        // Route::get('transactions','TransactionController@getTransactions');
-
-        Route::post('graduation-application','Forms\GraduationApplicationController@post');
-        Route::post('transfer-credit-evaluation','Forms\TransferCreditEvaluationController@post');
-
-    });
 });
 
 /**

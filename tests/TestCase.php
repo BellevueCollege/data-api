@@ -20,8 +20,6 @@ abstract class TestCase extends BaseTestCase
         'default',
         'da',
         'ods',
-        'pciforms',
-        'evalforms',
         'empdirectory',
         'copilot',
     ];

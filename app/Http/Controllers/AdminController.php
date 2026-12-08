@@ -24,32 +24,6 @@ class AdminController extends Controller
         return view('admin.index', ['data' => $client_data ]);
     }
 
-    public function loginShow()
-    {
-        if ( Auth::check() ) {
-            return redirect('admin');
-        }
-        return view('admin.login');
-    }
-
-    public function loginPost(Request $request)
-    {
-        $this->validate($request, [
-            'samaccountname'    => 'required',
-            'password' => 'required',
-        ]);
-
-        $req_creds = $request->only('samaccountname', 'password');
-        if ( Auth::guard('admin')->attempt($req_creds) ) {
-            // Passed so send to admin dashboard!
-            return redirect('admin');
-        }
-        
-        // Failed so send back to login
-        return redirect('admin')->withErrors('Your username or password is incorrect. Or you may not be in the correct group to have authorization to this dashboard.');
-
-    }
-
     public function logout(Request $request) {
         Auth::guard('admin')->logout();
         return redirect('admin/login');
@@ -58,7 +32,7 @@ class AdminController extends Controller
     public function deleteClient($id){
 
         //delete client
-        try { 
+        try {
             Client::destroy($id);
             Log::info(sprintf("Client %d deleted", $id));
         } catch ( \Exception $e ) {
@@ -72,13 +46,13 @@ class AdminController extends Controller
     public function addClientShow() {
         // Get available permissions
         $permissions = config('permissions');
-        return view('admin.addclient', compact('permissions')); 
+        return view('admin.addclient', compact('permissions'));
     }
 
     public function addClientPost(Request $request) {
 
         $this->validate($request, [
-            'clientname'  => 'required', 
+            'clientname'  => 'required',
             'clienturl'   => 'required'
         ]);
 
@@ -93,7 +67,7 @@ class AdminController extends Controller
         $newclient->password = Hash::make($new_clientkey);
         $newclient->created_by = Auth::id();
 
-        try { 
+        try {
             $newclient->save();
 
             // Sync permissions after the client is saved
@@ -116,7 +90,7 @@ class AdminController extends Controller
 
     /**
      * Edit an existing client
-     * 
+     *
      * @param Request $request
      * @param int $id
      * @return \Illuminate\View\View
@@ -125,10 +99,10 @@ class AdminController extends Controller
     {
         // Get available permissions
         $permissions = config('permissions');
-        
+
         // Get the client to edit
         $client = Client::findOrFail($id);
-        
+
         return view('admin.updateclient', compact('client', 'permissions'));
     }
 
@@ -140,11 +114,11 @@ class AdminController extends Controller
         ]);
 
         $form_input = $request->only('clientname', 'clienturl', 'permissions');
-        
+
         try {
             // Find the existing client
             $client = Client::findOrFail($id);
-            
+
             // Update client details
             $client->clientname = $form_input['clientname'];
             $client->clienturl = $form_input['clienturl'];

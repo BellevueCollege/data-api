@@ -4,22 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\LinkFound;
 use App\Http\Resources\LinkFoundCollection;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 
 class LinkFoundController extends ApiController
 {
-    /**
-    * Return all links
-    *
-    * @return LinkFoundCollection
-    **/
-    public function index(Request $request)
-    {
-        $links  = LinkFound::all();
-        return new LinkFoundCollection($links); 
-    }
-
     /**
     * Return links with descriptions based on a provided SourceArea value
     *
